@@ -3,6 +3,7 @@ import '../models/game_library_model.dart';
 import '../pages/game_detail_page.dart';
 import '../pages/home_page.dart';
 import '../pages/login_page.dart';
+import '../pages/profile_about_page.dart'; // <-- IMPORT HALAMAN PROFIL BARU
 import '../pages/register_page.dart';
 import '../pages/splash_screen.dart';
 
@@ -12,6 +13,7 @@ class AppRouting {
   static const String login = '/login';
   static const String register = '/register';
   static const String gameDetail = '/game-detail';
+  static const String profileAbout = '/profile-about'; // <-- KONSTANTA RUTE PROFIL
 
   static Route generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -23,6 +25,8 @@ class AppRouting {
         return MaterialPageRoute(builder: (_) => const LoginPage());
       case register:
         return MaterialPageRoute(builder: (_) => const RegisterPage());
+      case profileAbout: // <-- CASE UNTUK HALAMAN PROFIL & TENTANG PEMBUAT
+        return MaterialPageRoute(builder: (_) => const ProfileAboutPage());
       case gameDetail:
         final rawArgs = settings.arguments;
         Map? catalogMap;

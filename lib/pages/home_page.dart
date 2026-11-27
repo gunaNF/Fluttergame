@@ -108,19 +108,61 @@ class _HomePageState extends State<HomePage> {
       }
       await _fetchUserLibraries();
       if (!mounted) return;
+      
+      // Notifikasi Sukses Kustom Melayang
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            added > 0
-                ? '$added genre baru berhasil ditambahkan.'
-                : 'Semua genre bawaan sudah tersedia.',
+          content: Row(
+            children: [
+              const Icon(Icons.check_circle_outline_rounded, color: Color(0xFFEF4444), size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  added > 0
+                      ? '$added genre baru berhasil ditambahkan.'
+                      : 'Semua genre bawaan sudah tersedia.',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
           ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: const BorderSide(color: Color(0xFFEF4444), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
     } finally {
       if (mounted) setState(() => _seedingGenres = false);
@@ -174,7 +216,29 @@ class _HomePageState extends State<HomePage> {
               } catch (e) {
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+                  SnackBar(
+                    content: Row(
+                      children: [
+                        const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            e.toString().replaceFirst('Exception: ', ''),
+                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                    backgroundColor: const Color(0xFF1F1A1A),
+                    behavior: SnackBarBehavior.floating,
+                    elevation: 6,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+                    ),
+                    margin: const EdgeInsets.all(20),
+                    duration: const Duration(seconds: 3),
+                  ),
                 );
               }
             },
@@ -193,7 +257,29 @@ class _HomePageState extends State<HomePage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
     }
   }
@@ -205,7 +291,29 @@ class _HomePageState extends State<HomePage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
     }
   }
@@ -229,6 +337,7 @@ class _HomePageState extends State<HomePage> {
           padding: const EdgeInsets.only(bottom: 36),
           children: [
             _buildBackloggdHeroHeader(),
+            if (_isLoggedIn) _buildGamingInsightsCard(), // WIDGET STATISTIK PERSONAL
             _buildSearchAndTabs(),
             if (_selectedSection == 0) _buildCatalogSection(filteredCatalog),
             if (_selectedSection == 1) _buildBacklogSection(),
@@ -239,12 +348,105 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // Header Banner Sinematik Tema Merah-Hitam
-  Widget _buildBackloggdHeroHeader() {
-    final backlogCount = _myGames.where((g) => g.status == 'Backlog').length;
-    final playingCount = _myGames.where((g) => g.status == 'Playing').length;
+  // WIDGET STATISTIK / GAMING INSIGHTS MINIMALIS
+  Widget _buildGamingInsightsCard() {
+    final totalGames = _myGames.length;
     final completedCount = _myGames.where((g) => g.status == 'Completed').length;
+    final playingCount = _myGames.where((g) => g.status == 'Playing').length;
+    final backlogCount = _myGames.where((g) => g.status == 'Backlog').length;
 
+    double completionRate = totalGames > 0 ? (completedCount / totalGames) : 0.0;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppTheme.bgCard,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppTheme.borderSubtle),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Gaming Insights',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white70,
+                  ),
+                ),
+                Text(
+                  '${(completionRate * 100).toStringAsFixed(0)}% Tamat',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFFEF4444),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: completionRate,
+                backgroundColor: AppTheme.bgInput,
+                color: const Color(0xFFEF4444),
+                minHeight: 6,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _insightItem('Total', '$totalGames', Icons.videogame_asset),
+                _insightItem('Playing', '$playingCount', Icons.play_arrow_rounded),
+                _insightItem('Backlog', '$backlogCount', Icons.bookmark_outline),
+                _insightItem('Completed', '$completedCount', Icons.check_circle_outline),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _insightItem(String label, String value, IconData icon) {
+    return Column(
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: AppTheme.textSecondary),
+            const SizedBox(width: 4),
+            Text(
+              value,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: const TextStyle(
+            color: AppTheme.textSecondary,
+            fontSize: 11,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBackloggdHeroHeader() {
     final sampleThumbnails = _publicGames
         .take(16)
         .map((g) {
@@ -256,7 +458,7 @@ class _HomePageState extends State<HomePage> {
         .toList();
 
     return Container(
-      height: 270,
+      height: 250,
       width: double.infinity,
       decoration: const BoxDecoration(
         color: Color(0xFF140909),
@@ -307,13 +509,27 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.layers_outlined, color: Color(0xFFEF4444), size: 22),
-                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEF4444).withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: const Color(0xFFEF4444).withOpacity(0.4),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.sports_esports,
+                            color: Color(0xFFEF4444),
+                            size: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
                         const Text(
                           'PcGameBlok',
                           style: TextStyle(
                             fontSize: 17,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w900,
                             color: Colors.white,
                             letterSpacing: -0.3,
                           ),
@@ -332,6 +548,13 @@ class _HomePageState extends State<HomePage> {
                             child: const Text('Register', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                           ),
                         ] else ...[
+                          IconButton(
+                            tooltip: 'Profil & Tentang Pembuat',
+                            icon: const Icon(Icons.account_circle, size: 24, color: Colors.white70),
+                            onPressed: () {
+                              Navigator.pushNamed(context, AppRouting.profileAbout);
+                            },
+                          ),
                           IconButton(
                             tooltip: 'Muat Ulang',
                             icon: const Icon(Icons.refresh, size: 20, color: Colors.white70),
@@ -360,7 +583,7 @@ class _HomePageState extends State<HomePage> {
                 const Text(
                   'PcGameBlok',
                   style: TextStyle(
-                    fontSize: 40,
+                    fontSize: 36,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
                     letterSpacing: -1.2,
@@ -369,54 +592,14 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 6),
-                if (_isLoggedIn)
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      _statPill('Backlog', '$backlogCount'),
-                      _statPill('Playing', '$playingCount'),
-                      _statPill('Completed', '$completedCount'),
-                      _statPill('Genre', '${_genres.length}'),
-                    ],
-                  )
-                else
+                const SizedBox(height: 4),
+                if (!_isLoggedIn)
                   const Text(
                     'Katalog game PC gratis dari FreeToGame, disusun rapi ke backlog dan genre pribadimu.',
                     style: TextStyle(color: Colors.white70, fontSize: 13.5),
                   ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _statPill(String label, String value) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.6),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: Color(0xFFEF4444),
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            label,
-            style: const TextStyle(color: Colors.white70, fontSize: 11.5),
           ),
         ],
       ),
@@ -876,7 +1059,7 @@ class _HomePageState extends State<HomePage> {
         ),
         child: Column(
           children: [
-            Text(message, textAlign: TextAlign.center),
+            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppTheme.textSecondary)),
             const SizedBox(height: 14),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -884,7 +1067,7 @@ class _HomePageState extends State<HomePage> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () => Navigator.pushNamed(context, AppRouting.login),
-              child: const Text('Masuk'),
+              child: const Text('Log In Sekarang'),
             ),
           ],
         ),

@@ -96,7 +96,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
 
     if (rawThumb == null || rawThumb.isEmpty) return null;
 
-    // Menggunakan proxy weserv untuk mengatasi blokir CORS gambar di browser
     return 'https://images.weserv.nl/?url=${Uri.encodeComponent(rawThumb.replaceFirst('https://', '').replaceFirst('http://', ''))}';
   }
 
@@ -107,7 +106,29 @@ class _GameDetailPageState extends State<GameDetailPage> {
     }
     if (_selectedGenreId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Buat genre terlebih dahulu di tab Genres.')),
+        SnackBar(
+          content: const Row(
+            children: [
+              Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Buat genre terlebih dahulu di tab Genres.',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
       return;
     }
@@ -143,14 +164,60 @@ class _GameDetailPageState extends State<GameDetailPage> {
         );
       }
       if (!mounted) return;
+      
+      // Notifikasi Sukses Kustom Melayang
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tersimpan ke PC Backlog.')),
+        SnackBar(
+          content: const Row(
+            children: [
+              Icon(Icons.check_circle_outline_rounded, color: Color(0xFFEF4444), size: 20),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Tersimpan ke PC Backlog.',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: const BorderSide(color: Color(0xFFEF4444), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -163,14 +230,60 @@ class _GameDetailPageState extends State<GameDetailPage> {
     try {
       await _gameService.deleteGameLibrary(widget.savedGame!.id);
       if (!mounted) return;
+      
+      // Notifikasi Sukses Hapus Kustom Melayang
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Dihapus dari backlog.')),
+        SnackBar(
+          content: const Row(
+            children: [
+              Icon(Icons.check_circle_outline_rounded, color: Color(0xFFEF4444), size: 20),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Dihapus dari backlog.',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: const BorderSide(color: Color(0xFFEF4444), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: Colors.redAccent.withOpacity(0.4), width: 1),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
+        ),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -180,7 +293,6 @@ class _GameDetailPageState extends State<GameDetailPage> {
   @override
   Widget build(BuildContext context) {
     final dev = (widget.catalogGame?['developer'] ?? 'PC Studio').toString();
-    final pub = (widget.catalogGame?['publisher'] ?? '').toString();
     final releaseDate = (widget.catalogGame?['release_date'] ?? 'PC Release').toString();
     final description = (widget.catalogGame?['short_description'] ??
             widget.savedGame?.notes ??
@@ -198,14 +310,15 @@ class _GameDetailPageState extends State<GameDetailPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Banner Latar Belakang & Info Utama ala Backloggd
+            // Bagian Banner Latar Belakang Sinematik dengan Cover & Informasi Utama ala Backloggd
             Stack(
               children: [
+                // 1. Gambar Banner Latar Belakang
                 Container(
-                  height: 280,
+                  height: 340,
                   width: double.infinity,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF141820),
+                    color: Color(0xFF0F1318),
                   ),
                   child: thumbUrl != null
                       ? Stack(
@@ -214,16 +327,17 @@ class _GameDetailPageState extends State<GameDetailPage> {
                             Image.network(
                               thumbUrl,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Container(color: const Color(0xFF141820)),
+                              errorBuilder: (_, __, ___) => Container(color: const Color(0xFF0F1318)),
                             ),
+                            // Gradasi Hitam Sinematik Menyeluruh
                             DecoratedBox(
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
                                   colors: [
-                                    Colors.black.withOpacity(0.3),
-                                    const Color(0xFF111317).withOpacity(0.95),
+                                    Colors.black.withOpacity(0.6),
+                                    const Color(0xFF0B0E14).withOpacity(0.98),
                                   ],
                                 ),
                               ),
@@ -232,9 +346,11 @@ class _GameDetailPageState extends State<GameDetailPage> {
                         )
                       : null,
                 ),
+
+                // 2. Tombol Kembali di Pojok Kiri Atas
                 SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: CircleAvatar(
                       backgroundColor: Colors.black54,
                       child: IconButton(
@@ -244,21 +360,24 @@ class _GameDetailPageState extends State<GameDetailPage> {
                     ),
                   ),
                 ),
+
+                // 3. Tata Letak Poster Vertikal di Kiri & Detail Judul/Tanggal di Kanan
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 160, 20, 20),
+                  padding: const EdgeInsets.fromLTRB(24, 100, 24, 24),
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Poster Kotak Vertikal Kiri
                       Container(
-                        width: 130,
-                        height: 175,
+                        width: 150,
+                        height: 215,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
                           boxShadow: const [
                             BoxShadow(
-                              color: Colors.black45,
-                              blurRadius: 8,
-                              offset: Offset(0, 4),
+                              color: Colors.black54,
+                              blurRadius: 12,
+                              offset: Offset(0, 6),
                             ),
                           ],
                         ),
@@ -268,12 +387,14 @@ class _GameDetailPageState extends State<GameDetailPage> {
                               ? Image.network(
                                   thumbUrl,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => _fallbackBox(130, 175),
+                                  errorBuilder: (_, __, ___) => _fallbackBox(150, 215),
                                 )
-                              : _fallbackBox(130, 175),
+                              : _fallbackBox(150, 215),
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 24),
+
+                      // Informasi Judul, Studio, & Badge Tanggal Rilis di Kanan
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,31 +402,65 @@ class _GameDetailPageState extends State<GameDetailPage> {
                             Text(
                               _title,
                               style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 32,
+                                fontWeight: FontWeight.w900,
                                 color: Colors.white,
-                                letterSpacing: -0.4,
+                                letterSpacing: -0.8,
                                 shadows: [
-                                  Shadow(color: Colors.black87, blurRadius: 4),
+                                  Shadow(color: Colors.black87, blurRadius: 6),
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 6),
                             Text(
-                              pub.isNotEmpty && pub != dev ? 'by $dev • $pub' : 'by $dev',
-                              style: const TextStyle(color: Colors.white70, fontSize: 13),
-                            ),
-                            const SizedBox(height: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.6),
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(color: AppTheme.borderSubtle),
+                              'by $dev',
+                              style: TextStyle(
+                                color: Colors.white.withOpacity(0.7),
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
                               ),
-                              child: Text(
-                                'Released: $releaseDate',
-                                style: const TextStyle(fontSize: 11.5, color: AppTheme.accentGold),
+                            ),
+                            const SizedBox(height: 16),
+
+                            // Badge Tanggal Rilis (Gaya Backloggd)
+                            Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF141922),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: Colors.white.withOpacity(0.08)),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF1E2633),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: const Text(
+                                      'Released',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: Text(
+                                      releaseDate,
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -316,54 +471,80 @@ class _GameDetailPageState extends State<GameDetailPage> {
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(20),
+
+            // Bagian Konten Bawah (Sinopsis, Genre, Platform, & Form Backlog)
+            Container(
+              color: const Color(0xFF0B0E14),
+              padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Overview',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.accentGold),
-                  ),
-                  const SizedBox(height: 8),
+                  // Deskripsi / Sinopsis Panjang
                   Text(
                     description,
-                    style: const TextStyle(
-                      color: AppTheme.textPrimary,
-                      height: 1.5,
-                      fontSize: 14,
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.85),
+                      height: 1.6,
+                      fontSize: 14.5,
                     ),
                   ),
-                  const SizedBox(height: 18),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                  const SizedBox(height: 24),
+
+                  // Bagian Genre
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'GENRE',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textSecondary,
+                      const SizedBox(
+                        width: 90,
+                        child: Text(
+                          'GENRES',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white54,
+                            letterSpacing: 1,
+                          ),
                         ),
                       ),
-                      _tagBadge(apiGenre),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'PLATFORM',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textSecondary,
+                      Expanded(
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: apiGenre.split(',').map((g) => _tagBadge(g.trim())).toList(),
                         ),
                       ),
-                      _tagBadge(_selectedPlatform),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  _buildStatStrip(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+
+                  // Bagian Platform
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(
+                        width: 90,
+                        child: Text(
+                          'PLATFORMS',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white54,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [_tagBadge(_selectedPlatform)],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 32),
+
+                  // Form & Aksi Backlog Saya
                   _buildBacklogEditor(),
                 ],
               ),
@@ -378,130 +559,105 @@ class _GameDetailPageState extends State<GameDetailPage> {
     return Container(
       width: w,
       height: h,
-      color: AppTheme.bgInput,
+      color: const Color(0xFF161C26),
       alignment: Alignment.center,
-      child: const Icon(Icons.sports_esports, size: 36, color: AppTheme.textSecondary),
+      child: const Icon(Icons.sports_esports, size: 40, color: Colors.white30),
     );
   }
 
   Widget _tagBadge(String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppTheme.bgCard,
+        color: const Color(0xFF141922),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppTheme.borderSubtle),
+        border: Border.all(color: Colors.white.withOpacity(0.08)),
       ),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500),
-      ),
-    );
-  }
-
-  Widget _buildStatStrip() {
-    final activeGenreLabel = _genres
-            .where((g) => g.id == _selectedGenreId)
-            .map((g) => g.name)
-            .firstOrNull ??
-        widget.savedGame?.genreName ??
-        '-';
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-      decoration: BoxDecoration(
-        color: AppTheme.bgCard,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.borderSubtle),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _statCell('STATUS', _selectedStatus),
-          _statCell('GENRE', activeGenreLabel),
-          _statCell('PLATFORM', _selectedPlatform),
-        ],
-      ),
-    );
-  }
-
-  Widget _statCell(String label, String value) {
-    return Column(
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 11,
-            color: AppTheme.textSecondary,
-            fontWeight: FontWeight.w600,
-          ),
+        style: const TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
         ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-        ),
-      ],
+      ),
     );
   }
 
   Widget _buildBacklogEditor() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppTheme.bgCard,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.borderSubtle),
+        color: const Color(0xFF11151D),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.08)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             widget.savedGame != null ? 'Update Backlog Entry' : 'Save to My Backlog',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           if (!_isLoggedIn)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Masuk terlebih dahulu untuk menyimpan game ini ke backlog.',
-                  style: TextStyle(color: AppTheme.textSecondary),
+                  'Create an account or log in to access tracking features',
+                  style: TextStyle(color: Colors.white70, fontSize: 13),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.accentGold,
-                    foregroundColor: const Color(0xFF111317),
+                    backgroundColor: const Color(0xFFEF4444),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   ),
                   onPressed: () => Navigator.pushNamed(context, AppRouting.login),
-                  child: const Text('Log In'),
+                  child: const Text('Log In', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ],
             )
           else if (_loadingGenres)
-            const CircularProgressIndicator(color: AppTheme.accentGold)
+            const Center(child: CircularProgressIndicator(color: Color(0xFFEF4444)))
           else ...[
             DropdownButtonFormField<int>(
               value: _selectedGenreId,
-              dropdownColor: AppTheme.bgInput,
-              decoration: const InputDecoration(labelText: 'Genre'),
+              dropdownColor: const Color(0xFF161C26),
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                labelText: 'GENRE',
+                labelStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 11),
+                filled: true,
+                fillColor: Colors.black.withOpacity(0.3),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+              ),
               items: _genres
                   .map((g) => DropdownMenuItem<int>(value: g.id, child: Text(g.name)))
                   .toList(),
               onChanged: (val) => setState(() => _selectedGenreId = val),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     value: _selectedStatus,
-                    dropdownColor: AppTheme.bgInput,
-                    decoration: const InputDecoration(labelText: 'Status'),
+                    dropdownColor: const Color(0xFF161C26),
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      labelText: 'STATUS',
+                      labelStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 11),
+                      filled: true,
+                      fillColor: Colors.black.withOpacity(0.3),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+                    ),
                     items: _statuses
                         .map((s) => DropdownMenuItem<String>(value: s, child: Text(s)))
                         .toList(),
@@ -510,12 +666,19 @@ class _GameDetailPageState extends State<GameDetailPage> {
                     },
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     value: _selectedPlatform,
-                    dropdownColor: AppTheme.bgInput,
-                    decoration: const InputDecoration(labelText: 'Platform'),
+                    dropdownColor: const Color(0xFF161C26),
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      labelText: 'PLATFORM',
+                      labelStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 11),
+                      filled: true,
+                      fillColor: Colors.black.withOpacity(0.3),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+                    ),
                     items: _platforms
                         .map((p) => DropdownMenuItem<String>(value: p, child: Text(p)))
                         .toList(),
@@ -526,24 +689,30 @@ class _GameDetailPageState extends State<GameDetailPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             TextField(
               controller: _notesController,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Personal Notes (opsional)',
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                labelText: 'PERSONAL NOTES (OPSIONAL)',
+                labelStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 11),
                 hintText: 'Tulis target jam main, build, atau catatan progres...',
+                hintStyle: TextStyle(color: Colors.white.withOpacity(0.25)),
+                filled: true,
+                fillColor: Colors.black.withOpacity(0.3),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.accentGold,
-                      foregroundColor: const Color(0xFF111317),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      backgroundColor: const Color(0xFFEF4444),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
@@ -553,11 +722,14 @@ class _GameDetailPageState extends State<GameDetailPage> {
                         ? const SizedBox(
                             height: 18,
                             width: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
                           )
                         : Text(
                             widget.savedGame != null ? 'Update Backlog' : 'Add to Backlog',
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+                            style: const TextStyle(fontWeight: FontWeight.w800),
                           ),
                   ),
                 ),
@@ -567,13 +739,13 @@ class _GameDetailPageState extends State<GameDetailPage> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.redAccent,
                       side: const BorderSide(color: Colors.redAccent),
-                      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     onPressed: _saving ? null : _deleteFromLibrary,
-                    child: const Text('Remove'),
+                    child: const Text('Remove', style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ],
               ],

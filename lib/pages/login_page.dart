@@ -10,7 +10,7 @@ class LoginPage extends StatefulWidget {
   State<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -20,10 +20,38 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscure = true;
   bool _rememberMe = true;
 
+  late AnimationController _animController;
+  late Animation<double> _fadeAnim;
+  late Animation<Offset> _slideAnim;
+
+  @override
+  void initState() {
+    super.initState();
+    // Konfigurasi Animasi Bergerak di Sisi Kiri (Fade & Slide Masuk)
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+    _fadeAnim = CurvedAnimation(
+      parent: _animController,
+      curve: Curves.easeOut,
+    );
+    _slideAnim = Tween<Offset>(
+      begin: const Offset(-0.05, 0),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _animController,
+      curve: Curves.easeOutCubic,
+    ));
+
+    _animController.forward();
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _animController.dispose();
     super.dispose();
   }
 
@@ -41,9 +69,38 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
+          content: Row(
+            children: [
+              const Icon(
+                Icons.error_outline_rounded,
+                color: Colors.redAccent,
+                size: 20,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  e.toString().replaceFirst('Exception: ', ''),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ],
           ),
+          backgroundColor: const Color(0xFF1F1A1A),
+          behavior: SnackBarBehavior.floating,
+          elevation: 6,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(
+              color: Colors.redAccent.withOpacity(0.4),
+              width: 1,
+            ),
+          ),
+          margin: const EdgeInsets.all(20),
+          duration: const Duration(seconds: 3),
         ),
       );
     } finally {
@@ -59,18 +116,97 @@ class _LoginPageState extends State<LoginPage> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // 1. Latar Belakang Sinematik (Nuansa Launcher Gelap)
-          Container(
-            decoration: const BoxDecoration(
-              color: Color(0xFF0F1318),
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [
-                  Color(0xFF2A0D0D),
-                  Color(0xFF140909),
-                  Color(0xFF0F1318),
-                ],
+          // 1. SISI KIRI: Background Sinematik & Slogan Kreatif Bergerak
+          Positioned.fill(
+            right: 480, // Menyisakan ruang pas untuk panel form di kanan
+            child: Container(
+              decoration: const BoxDecoration(
+                color: Color(0xFF0F1318),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF2A0D0D),
+                    Color(0xFF140909),
+                    Color(0xFF0F1318),
+                  ],
+                ),
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      Colors.black.withOpacity(0.4),
+                      const Color(0xFF0F1318).withOpacity(0.95),
+                    ],
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(64.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Konten Teks Kreatif dengan Efek Animasi Bergerak
+                      FadeTransition(
+                        opacity: _fadeAnim,
+                        child: SlideTransition(
+                          position: _slideAnim,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEF4444).withOpacity(0.15),
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(
+                                    color: const Color(0xFFEF4444).withOpacity(0.4),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'PC GAME BACKLOG & LAUNCHER',
+                                  style: TextStyle(
+                                    color: Color(0xFFEF4444),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 2.5,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 24),
+                              const Text(
+                                'Track, Manage,\n& Conquer.',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 48,
+                                  fontWeight: FontWeight.w900,
+                                  height: 1.1,
+                                  letterSpacing: -1.2,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              Text(
+                                'Kumpulkan katalog game PC impianmu, susun daftar backlog,\n'
+                                'dan taklukkan setiap misi tanpa batas dalam satu kendali.',
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(0.6),
+                                  fontSize: 15,
+                                  height: 1.6,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -91,7 +227,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
 
-          // 3. Panel Launcher di Sisi Kanan
+          // 3. SISI KANAN: Panel Launcher di Sisi Kanan
           Center(
             child: Align(
               alignment: Alignment.centerRight,
@@ -103,7 +239,7 @@ class _LoginPageState extends State<LoginPage> {
                   vertical: 36,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF111419).withOpacity(0.92),
+                  color: const Color(0xFF111419).withOpacity(0.95),
                   border: Border(
                     left: BorderSide(
                       color: Colors.white.withOpacity(0.08),
